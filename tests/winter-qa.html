@@ -19,7 +19,7 @@ function check(ok, name) {
   if (!ok) { result.textContent = 'Fout bij ' + name; throw new Error(name); }
   result.textContent = ++count + ' geslaagd';
 }
-async function load(width, offset = -3600000, reduced = false, reset = true) {
+async function load(width, offset = -3600000, reduced = false, reset = true, html = home) {
   if (reset) {
     sessionStorage.removeItem('nijtec-christmas-2026');
     sessionStorage.removeItem('nijtec-snow-off-2026');
@@ -35,7 +35,7 @@ async function load(width, offset = -3600000, reduced = false, reset = true) {
   <\/script>`;
   await new Promise(resolve => {
     preview.onload = resolve;
-    preview.srcdoc = home.replace('<head>', '<head>' + mocks);
+    preview.srcdoc = html.replace('<head>', '<head>' + mocks);
   });
   const d = preview.contentDocument;
   await d.fonts.ready;
@@ -47,6 +47,10 @@ for (const width of [320,390,768,1440]) {
   const el = await load(width);
   check(el('card'), 'kaart op ' + width);
   const r = el('card').getBoundingClientRect();
+  const doc = preview.contentDocument;
+  check(Math.abs(r.left + r.width/2 - doc.documentElement.clientWidth/2) < 1 &&
+    Math.abs(r.top + r.height/2 - preview.height/2) < 1, 'gecentreerd op ' + width);
+  check(el('card').matches(':modal') && doc.activeElement === el('card button'), 'focus op sluitknop');
   check(r.left > 0 && r.right < width && r.top > 0 && r.bottom < preview.height && el('card').scrollWidth <= r.width, 'afmetingen ' + width);
   check(el('card p').textContent === 'Nijtec wenst u fijne kerstdagen en een succesvol 2027.', 'tekst');
   check(preview.contentWindow.getComputedStyle(el('snow')).pointerEvents === 'none', 'doorklikken');
@@ -54,14 +58,27 @@ for (const width of [320,390,768,1440]) {
     preview.contentWindow.scrollTo({top: 80, behavior: 'instant'});
     await pause(100);
   } else if (width === 768) {
-    preview.contentDocument.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    el('card').dispatchEvent(new Event('cancel'));
+  } else if (width === 1440) {
+    el('card').dispatchEvent(new MouseEvent('click', { clientX: 4, clientY: 4 }));
   } else {
     el('card button').click();
   }
   check(!el('card'), 'sluiten');
+  check(el('snow i').getAnimations().length > 0, 'sneeuw gaat door na sluiten');
 }
 let el = await load(390,-3600000,false,false);
 check(!el('card'), 'herladen na sluiten');
+const sitemap = new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(), 'application/xml');
+for (const loc of sitemap.querySelectorAll('url > loc')) {
+  const path = new URL(loc.textContent).pathname;
+  const html = await (await fetch(path)).text();
+  el = await load(390,-3600000,false,false,html);
+  const snow = el('snow').getBoundingClientRect();
+  check(!el('card') && el('snow i').getAnimations().length > 0 && snow.top === 0 &&
+    snow.height === +preview.height && snow.width === preview.contentDocument.documentElement.clientWidth,
+    'sneeuw over de hele pagina op ' + path);
+}
 el('toggle').click();
 check(el('snow').hidden, 'uitzetten');
 el = await load(390,-3600000,false,false);

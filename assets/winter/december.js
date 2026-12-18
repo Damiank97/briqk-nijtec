@@ -15,7 +15,7 @@ export function start(end) {
   if (Date.now() >= end) return;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/assets/winter/december.css';
+  css.href = '/assets/winter/december.css?v=2';
   css.onload = () => showWinter(end, css);
   document.head.append(css);
 }
@@ -38,14 +38,15 @@ function showWinter(end, css) {
     toggle.textContent = disabled ? 'Sneeuw aanzetten' : 'Sneeuw uitzetten';
     snow.hidden = disabled || motion.matches;
     if (snow.hidden || snow.childElementCount) return;
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 72; i++) {
       const flake = document.createElement('i');
-      const size = 2 + Math.random() * 3;
-      flake.style.left = (i * 13 % 36) / 36 * 100 + '%';
-      flake.style.width = size + 'px';
-      flake.style.opacity = size / 7;
-      flake.style.animationDuration = (24 - size * 2 + Math.random() * 4) + 's';
-      flake.style.animationDelay = -Math.random() * 24 + 's';
+      const depth = Math.random();
+      const duration = 21 - depth * 10;
+      flake.style.left = ((i * 17 % 72) + .5) / 72 * 100 + '%';
+      flake.style.width = (i % 7 === 0 ? 11 + depth * 6 : 3 + depth * 4) + 'px';
+      flake.style.opacity = .58 + depth * .34;
+      flake.style.animationDuration = duration + 's';
+      flake.style.animationDelay = -Math.random() * duration + 's';
       snow.append(flake);
     }
   }
@@ -81,12 +82,13 @@ function showWinter(end, css) {
   // Leave direct section links and visitors already interacting with the page alone.
   if (stored(seenKey) || location.hash || window.scrollY > 64 ||
       document.activeElement !== document.body) return;
-  const card = document.createElement('aside');
+  const card = document.createElement('dialog');
+  if (!card.showModal) return;
   card.className = 'winter-card';
   card.setAttribute('aria-label', 'Kerstgroet van Nijtec');
   card.setAttribute('data-nosnippet', '');
   card.innerHTML = `
-    <button type="button" aria-label="Kerstgroet sluiten">
+    <button type="button" aria-label="Kerstgroet sluiten" autofocus>
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4 4L16 16M4 16L16 4" stroke="currentColor" stroke-width="1.7"/>
       </svg>
@@ -94,21 +96,25 @@ function showWinter(end, css) {
     <p><span>Nijtec wenst u</span> fijne kerstdagen<br> en een succesvol <strong>2027.</strong></p>
     <div aria-hidden="true"></div>`;
   document.body.append(card);
+  card.showModal();
   remember(seenKey, true);
 
   const greeting = new AbortController();
   const options = { signal: greeting.signal };
   function close() {
     greeting.abort();
+    card.close();
     card.remove();
   }
   signal.addEventListener('abort', close, { once: true });
   window.addEventListener('pagehide', close, options);
   card.querySelector('button').addEventListener('click', close, options);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }, options);
-  const outside = e => { if (!card.contains(e.target)) close(); };
-  document.addEventListener('pointerdown', outside, options);
-  document.addEventListener('focusin', outside, options);
+  card.addEventListener('cancel', close, options);
+  card.addEventListener('click', e => {
+    if (e.target !== card) return;
+    const r = card.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  }, options);
   window.addEventListener('scroll', () => {
     if (window.scrollY > 64) close();
   }, { ...options, passive: true });
