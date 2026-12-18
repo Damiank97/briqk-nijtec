@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><title>Kerstgroet controleren</title>
+<style>
+body { margin: 0; background: #e3e7ed; font: 16px/1.5 sans-serif; }
+iframe { border: none; display: block; transform-origin: top left; }
+button { padding: 8px; }
+</style>
+<button>320</button><button>390</button><button>768</button><button>1440</button>
+<output></output>
+<iframe title="Voorbeeld"></iframe>
+<script type="module">
+const preview = document.querySelector('iframe');
+const result = document.querySelector('output');
+const home = await (await fetch('/')).text();
+const end = Date.parse('2026-12-31T23:00:00Z');
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+let count = 0;
+function check(ok, name) {
+  if (!ok) { result.textContent = 'Fout bij ' + name; throw new Error(name); }
+  result.textContent = ++count + ' geslaagd';
+}
+async function load(width, offset = -3600000, reduced = false, reset = true) {
+  if (reset) {
+    sessionStorage.removeItem('nijtec-christmas-2026');
+    sessionStorage.removeItem('nijtec-snow-off-2026');
+  }
+  preview.width = width;
+  preview.height = width === 320 ? 568 : width === 1440 ? 900 : 844;
+  preview.style.transform = 'scale(' + Math.min(1, innerWidth/width, (innerHeight-45)/preview.height) + ')';
+  const mocks = `<script>
+    const t0 = performance.now();
+    Date.now = () => ${end + offset} + Math.floor(performance.now()-t0);
+    const media = window.matchMedia.bind(window);
+    if (${reduced}) window.matchMedia = q => media(q.includes('reduced-motion') ? 'all' : q);
+  <\/script>`;
+  await new Promise(resolve => {
+    preview.onload = resolve;
+    preview.srcdoc = home.replace('<head>', '<head>' + mocks);
+  });
+  const d = preview.contentDocument;
+  await d.fonts.ready;
+  await pause(180);
+  return s => d.querySelector('.winter-' + s);
+}
+for (const button of document.querySelectorAll('button')) button.onclick = () => load(+button.textContent);
+for (const width of [320,390,768,1440]) {
+  const el = await load(width);
+  check(el('card'), 'kaart op ' + width);
+  const r = el('card').getBoundingClientRect();
+  check(r.left > 0 && r.right < width && r.top > 0 && r.bottom < preview.height && el('card').scrollWidth <= r.width, 'afmetingen ' + width);
+  check(el('card p').textContent === 'Nijtec wenst u fijne kerstdagen en een succesvol 2027.', 'tekst');
+  check(preview.contentWindow.getComputedStyle(el('snow')).pointerEvents === 'none', 'doorklikken');
+  if (width === 320) {
+    preview.contentWindow.scrollTo({top: 80, behavior: 'instant'});
+    await pause(100);
+  } else if (width === 768) {
+    preview.contentDocument.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  } else {
+    el('card button').click();
+  }
+  check(!el('card'), 'sluiten');
+}
+let el = await load(390,-3600000,false,false);
+check(!el('card'), 'herladen na sluiten');
+el('toggle').click();
+check(el('snow').hidden, 'uitzetten');
+el = await load(390,-3600000,false,false);
+check(el('snow').hidden, 'sneeuw blijft uit');
+el = await load(390,-3600000,true);
+check(el('card') && el('snow').hidden && el('toggle').hidden, 'verminderde beweging');
+el = await load(390,-2200);
+check(el('card') && el('snow'), 'vlak voor middernacht');
+await pause(2300);
+check(!el('card') && !el('snow') && !el('toggle'), 'open pagina na middernacht');
+el = await load(390,0);
+check(!el('card') && !el('snow') && !el('toggle'), 'nieuw bezoek na middernacht');
+await load(390);
+result.textContent += ' • klaar';
+</script></html>

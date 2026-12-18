@@ -31,7 +31,7 @@ http.createServer(async (req, res) => {
     }
     const redirect=config.redirects.find(r=>!r.has&&r.source.replace(/\/$/,'')===url.pathname.replace(/\/$/,''));
     if(redirect){res.writeHead(308,{Location:redirect.destination});return res.end();}
-    const qaPage = new Map([['/__qa', 'browser-qa.html'], ['/__qa/branding', 'branding-qa.html'], ['/__qa/media', 'media-audit.html'], ['/__qa/review','review-audit.html']]).get(url.pathname);
+    const qaPage = new Map([['/__qa', 'browser-qa.html'], ['/__qa/winter','winter-qa.html'], ['/__qa/branding', 'branding-qa.html'], ['/__qa/media', 'media-audit.html'], ['/__qa/review','review-audit.html']]).get(url.pathname);
     let target = qaPage ? path.join(__dirname, '../tests', qaPage) : path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
     if (!qaPage && !target.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }
     if((await fs.stat(target)).isDirectory())target=path.join(target,'index.html');

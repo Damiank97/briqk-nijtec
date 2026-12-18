@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 116">
+  <defs>
+    <path id="pine" d="M0 0l-7 19 3-1-7 14 5-2-9 16 6-2-10 18H19L9 44l6 2-9-16 5 2-7-14 3 1Z"/>
+    <path id="star" d="M0-6Q.6-.6 5 0 1 .6 0 6-.6.7-5 0-1-.5 0-6"/>
+    <g id="home">
+      <path fill="#243965" d="M0 19L16 0l16 19v21H0Z"/>
+      <path fill="#122245" d="M32 19h36v21H32z"/>
+      <path fill="#acc6e9" d="M16 0h38l17 20H32Z"/>
+      <path fill="#fffaf0" d="M-3 21L15-1h40l2 3H20l15 18-3 2L16 4 0 23Z"/>
+      <path fill="#ffb562" d="M7 25h5v9H7zm12 0h5v9h-5zm-5-11h4v6h-4zm26 11h6v9h-6zm14 0h6v9h-6z"/>
+      <path stroke="#a75439" stroke-width=".8" d="M7 29h17m16 0h20"/>
+    </g>
+  </defs>
+  <g fill="#fff8d7">
+    <use href="#star" x="48" y="13"/><use href="#star" x="230" y="26"/>
+    <use href="#star" x="363" y="17"/><use href="#star" x="140" y="40"/>
+    <path d="M309 5a13 13 0 1 0 13 20A15 15 0 0 1 309 5"/>
+  </g>
+  <path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-dasharray=".1 26 0.1 40 .1 18"
+        d="M8 3l381 41M24 39L388 5M8 51L398 67M0 72l390-48"/>
+  <path fill="#345181" d="M0 69q78-25 152 6 79-31 160-9l88-21v71H0Z"/>
+  <g fill="#263e6c">
+    <use href="#pine" x="20" y="26"/><use href="#pine" x="39" y="45"/>
+    <use href="#pine" x="115" y="47"/><use href="#pine" x="127" y="55"/>
+    <use href="#pine" x="221" y="49"/><use href="#pine" x="241" y="40"/>
+    <use href="#pine" x="337" y="29"/><use href="#pine" x="380" y="23"/>
+  </g>
+  <path fill="#adc8e9" d="M0 92Q193 67 400 83V116H0Z"/>
+  <use href="#home" transform="translate(128 60) scale(.65)"/>
+  <use href="#home" transform="translate(220 62) scale(.6)"/>
+  <!-- Windmill above the snowy roofs -->
+  <g transform="translate(191 44)">
+    <path fill="#eef5fc" d="M-7 1H7l6 44h-26Z"/>
+    <path fill="#7898c4" d="M0 1H7l6 44H2Z"/>
+    <path fill="#101e3e" d="M-10 2Q0-17 10 2Zm-6 28h32v3h-32ZM-3 45v-8h6v8"/>
+    <path stroke="#142549" d="M-17 30v-6h34v6m-28 0v-6m6 0v6m5 0v-6m5 0v6m6 0v-6" fill="none"/>
+    <path fill="#ffac52" d="M-4 14h3v6h-3z"/>
+    <g transform="rotate(32)">
+      <path stroke="#fcf5e1" stroke-width="1.6" d="M0-34v68M-34 0h68"/>
+      <path fill="#bbd3f0" d="M0-34h5v23H0ZM34 0v5H11V0ZM0 34h-5V11H0ZM-34 0v-5h23v5Z"/>
+      <circle r="3" fill="#ef762f"/>
+    </g>
+  </g>
+  <path fill="#edf4fd" d="M0 79Q98 98 220 86T400 73v43H0Z"/>
+  <use href="#home" transform="translate(57 51) scale(1.05)"/>
+  <use href="#home" transform="translate(335 44) scale(-1.22 1.22)"/>
+  <path fill="#162749" d="M109 56v-7h6v14m161-4V44h7v7"/>
+  <path stroke="#fff" stroke-width="2" d="M108 49h8m159-5h9"/>
+  <g fill="#132449">
+    <use href="#pine" transform="translate(5 4) scale(1.6)"/>
+    <use href="#pine" transform="translate(37 34) scale(1.1)"/>
+    <use href="#pine" x="141" y="37"/>
+    <use href="#pine" transform="translate(231 61) scale(.6)"/>
+    <use href="#pine" transform="translate(361 38) scale(1.1)"/>
+    <use href="#pine" transform="translate(397 2) scale(1.65)"/>
+  </g>
+  <path fill="#b9d1ef" d="M0 89Q40 108 148 93T400 90v26H0Z"/>
+  <path fill="#fbf9f4" d="M0 88Q69 84 167 100T400 86v30H0Z"/>
+  <path fill="#dbe8f9" d="M0 106q63-18 159 10H0Zm400-6q-68 0-110 16h110Z"/>
+</svg>

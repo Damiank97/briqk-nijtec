@@ -447,6 +447,14 @@ footer{padding:52px max(24px,calc((100vw - 1200px)/2));}
 <link rel="preload" href="/assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/redesign.css?v=38">
 <script src="/motion.js?v=1" defer></script>
+<script type="module">
+  // Dutch winter time. Don't download the seasonal assets outside December 2026.
+  const end = Date.parse('2027-01-01T00:00:00+01:00');
+  const now = Date.now();
+  if (now >= Date.parse('2026-12-01T00:00:00+01:00') && now < end) {
+    import('/assets/winter/december.js').then(({ start }) => start(end));
+  }
+</script>
 <script src="/email-validation.js?v=1" defer></script>
 <script src="/contact.js?v=6" defer></script>
 <!-- WEB_ANALYTICS_CONFIG -->

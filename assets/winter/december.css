@@ -1,0 +1,94 @@
+/* A snowy village postcard in the same paper, ink and orange as the catalogue. */
+.winter-card {
+  position: fixed;
+  z-index: 99;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  width: min(400px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  background: var(--ink);
+  color: var(--paper-light);
+  text-align: center;
+  box-shadow: 0 8px 32px #101c3d38;
+  border: 1px solid #ffffff47;
+  font: 520 clamp(21px, 6.9vw, 32px)/1.13 var(--font-body);
+  letter-spacing: -.035em;
+}
+.winter-card button {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.winter-card button:hover { color: var(--rust); }
+.winter-card button:focus-visible { outline: 2px solid white; outline-offset: -5px; }
+.winter-card p { margin: 0; padding: 26px 8px 12px; }
+.winter-card span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.winter-card strong { color: #ff994f; font-weight: 600; }
+.winter-card div {
+  aspect-ratio: 400 / 116;
+  background: url('./dalen.svg') center bottom / cover no-repeat;
+}
+footer .winter-toggle {
+  min-height: 44px;
+  color: var(--paper-light);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
+.winter-snow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  overflow: hidden;
+  contain: strict;
+}
+.winter-snow i {
+  position: absolute;
+  top: -8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 2px #43609380;
+  animation: nijtec-fall linear infinite;
+}
+.winter-snow i:nth-child(even) { animation-name: nijtec-drift; }
+@keyframes nijtec-fall {
+  50% { transform: translate(22px, 51vh); }
+  to { transform: translate(-8px, calc(100vh + 16px)); }
+}
+@keyframes nijtec-drift {
+  45% { transform: translate(-26px, 46vh); }
+  to { transform: translate(12px, calc(100vh + 16px)); }
+}
+@media (max-width: 700px) {
+  .winter-snow i:nth-child(n+17) { display: none; }
+}
+@media (max-height: 440px) {
+  .winter-card div { display: none; }
+  .winter-card p { padding-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .winter-snow, .winter-toggle { display: none; }
+}
+@media print {
+  .winter-card { display: none; }
+}
